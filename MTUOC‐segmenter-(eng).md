@@ -69,7 +69,7 @@ This program segments a single file using the Graphical User Interface (GUI). Wh
 
 ![](https://github.com/aoliverg/imageswiki/blob/main/MTUOC-segmenterGUI.png)
 
-Use the **Select input file** button to select the file to segment and the **Select output file** to select the file that will store the segmented text. The select and SRX file with the button **Select SRX file**. The drop list will then contain the available languages in the selected SRX file. Select the SRX language to use from the list. Mark the check button **Para. <p> mark** if you want to add the <p> paragraph mark. Click the **Segment!** button to segment the file.
+Use the **Select input file** button to select the file to segment and the **Select output file** to select the file that will store the segmented text. Then select an SRX file with the button **Select SRX file**. The drop list will then contain the available languages in the selected SRX file. Select the SRX language to use from the list. Mark the check button **Para. <p> mark** if you want to add the <p> paragraph mark. Click the **Segment!** button to segment the file.
 
 
 
@@ -118,11 +118,10 @@ If you plan to use the segmented files with Hunalign it may be useful to add the
 ```python3 MTUOC-segmenterDIR.py -i inDIR -o outDIR -s segment.srx -l Spanish -p```
 
 
-## MTUOC-any2textDIRGUI.py
+## MTUOC-segmentDIRGUI 
 
-A program to convert all files in a directory using the Graphical User Interface (GUI). When starting the program, the following GUI appears:
+This program segments all the files in a given directory using the Graphical User Interface (GUI). When starting the program, the following GUI appears:
 
-![](https://github.com/aoliverg/imageswiki/blob/main/MTUOC-any2textDIRGUI.png)
+![](https://github.com/aoliverg/imageswiki/blob/main/MTUOC-segmentDIRGUI.png)
 
-Use the **Select input dir.** button to select the input directory containing the files to convert, the **Select output dir.** button to select the directory where the converted files will be stored, and the **Convert!** button to convert all the files to text. You can activate the **Fix PDF** option for PDF files that produce incorrect line breaks.
-
+Use the **Select input directory** button to select the directory containing the files to segment and the **Select output directory** to select directory where the segmented files will be stored. Then select an SRX file with the button **Select SRX file**. The drop list will then contain the available languages in the selected SRX file. Select the SRX language to use from the list. Mark the check button **Para. <p> mark** if you want to add the <p> paragraph mark. Click the **Segment!** button to segment the files.
