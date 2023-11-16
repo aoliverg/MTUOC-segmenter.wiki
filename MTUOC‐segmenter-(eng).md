@@ -1,6 +1,6 @@
 ## Introduction
 
-This set of scripts and programs segments text files using a SRX (Segmentation Rules eXchange) file. MTUOC-segmenter is offered in several different versions:
+This set of scripts and programs segment text files using a SRX (Segmentation Rules eXchange) file. MTUOC-segmenter is offered in several different versions:
 
 * To segment a single file or all the files in a given directory.
 * To use in the terminal or with a Graphical User Interface (GUI).
@@ -70,9 +70,6 @@ This program segments a single file using the Graphical User Interface (GUI). Wh
 ![](https://github.com/aoliverg/imageswiki/blob/main/MTUOC-segmenterGUI.png)
 
 Use the **Select input file** button to select the file to segment and the **Select output file** to select the file that will store the segmented text. Then select an SRX file with the button **Select SRX file**. The drop list will then contain the available languages in the selected SRX file. Select the SRX language to use from the list. Mark the check button **Para. <p> mark** if you want to add the <p> paragraph mark. Click the **Segment!** button to segment the file.
-
-
-
 
 ## MTUOC-segmentDIR.py
 
