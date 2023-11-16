@@ -49,7 +49,7 @@ To segment the file named file.txt into the file file-seg.txt using the SRX file
 
 The file file-seg.txt will contain the segmented text.
 
-If you indicate a language not present in the SRX file, an error message and the list of availabre languages in the SRX will be shown:
+If you indicate a language not present in the SRX file, an error message and the list of available languages in the SRX will be shown:
 
 ```
 python3 MTUOC-segmenter.py -i file.txt -o file-seg.txt -s segment.srx -l Sorbian
@@ -74,36 +74,49 @@ Use the **Select input file** button to select the file to segment and the **Sel
 
 
 
-## MTUOC-any2textDIR.py
+## MTUOC-segmentDIR.py
 
-A program to convert all files in a directory using the terminal. You can use the -h option to get the help of the program.
+This program segments all the files in a given directory using the terminal. You can use the option -h to get the help of the program:
 
 ```
-python3 MTUOC-any2textDIR.py -h
-usage: MTUOC-any2textDIR.py [-h] -i INPUTDIR -o OUTPUTDIR [-f]
+python3 MTUOC-segmenterDIR.py -h
+usage: MTUOC-segmenterDIR.py [-h] -i INPUT_DIR -o OUTPUT_DIR -s SRXFILE -l SRXLANG [-p]
 
-MTUOC-any2textDIR: A script to convert several file formats to text using textract. It convert all
-the files in one directory and stores the converted files in another directory (if the output
-directory does not exists, it will be created). See available file formats and requirements at:
-https://textract.readthedocs.io/en/stable/
+A script to segment all the files in one directory and save the segmented files in another
+directory.
 
 optional arguments:
   -h, --help            show this help message and exit
-  -i INPUTDIR, --input INPUTDIR
-                        The input dir containing the files to convert.
-  -o OUTPUTDIR, --output OUTPUTDIR
-                        The output dir where the converted files will be stored. If it doesn't
-                        exist, it will be created
-  -f, --fixpdf          Fix some issues in PDF conversion.
+  -i INPUT_DIR, --input_dir INPUT_DIR
+                        The input dir containing the text files to segment
+  -o OUTPUT_DIR, --output_dir OUTPUT_DIR
+                        The output dir to save the segmented files. If it doesn't exist, it will be
+                        created
+  -s SRXFILE, --srxfile SRXFILE
+                        The SRX file to use
+  -l SRXLANG, --srxlang SRXLANG
+                        The language as stated in the SRX file
+  -p, --paramark        Add the <p> paragraph mark (useful for Hunalign).
 ```
 
-To convert all the files in the folder inDIR and save the converted files in the outDIR directory (if the directory doesn't exist, it will be created), do:
+To segment all the files in the inDIR directory and store the segmented files in the outDIR directory, using the SRX file segment.srx for the language Spanish, you can write:
 
-```python3 MTUOC-any2textDIR.py -i inDIR -o outDIR```
+```python3 MTUOC-segmenterDIR.py -i inDIR -o outDIR -s segment.srx -l Spanish```
 
-The names of the converted files will be the same of the original files adding .txt.
+The directory outDIR will contain the all the segmented files.
 
-When converting PDF files, you can use the -f option to try to fix the incorrect line breaks in the document. It uses a simple heuristic so it is advisable to convert without the -f option and check the results, and if incorrect line breaks appear, then use the -f option and check if the conversion is better.
+If you indicate a language not present in the SRX file, an error message and the list of available languages in the SRX will be shown:
+
+```
+python3 MTUOC-segmenterDIR.py -i inDIR -o outDIR -s segment.srx -l  Sorbian
+Language  Sorbian  not available in  segment.srx
+Available languages: Greek, Polish, English, Romanian, Dutch, Slovak, Icelandic, Russian, Default, ByLineBreak, ByTwoLineBreaks, Slovenian, Catalan, Spanish, German, Danish, Esperanto, French, Ukrainian, Belarusian, Galician, Japanese, Breton, Portuguese, Italian, Tamil, Generic, Persian
+```
+
+If you plan to use the segmented files with Hunalign it may be useful to add the <p> mark in all paragraphs. To do so, use the -p option:
+
+```python3 MTUOC-segmenterDIR.py -i inDIR -o outDIR -s segment.srx -l Spanish -p```
+
 
 ## MTUOC-any2textDIRGUI.py
 
