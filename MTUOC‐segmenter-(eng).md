@@ -16,7 +16,7 @@ The combination of these two conditions gives 4 versions of the program:
 
 The prerequisites are given in the requirements.txt file. To install them use:
 
-```pip install install -r requirements.txt```
+```pip install -r requirements.txt```
 
 or ```pip3``` depending on your installation.
 
